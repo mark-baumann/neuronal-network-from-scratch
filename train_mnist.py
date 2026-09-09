@@ -16,14 +16,21 @@ except ImportError:
     WANDB_AVAILABLE = False
 
 
-def load_mnist():
-    """Lädt MNIST aus dem lokalen Cache oder lädt es herunter."""
+def load_mnist(cache_dir: str | None = None):
+    """Lädt MNIST aus dem lokalen Cache oder lädt es herunter.
+
+    Args:
+        cache_dir: Verzeichnis für den Download-Cache. Standard ist
+            `os.getcwd()/.mnist_cache` — damit funktioniert die Funktion
+            auch in Google Colab, wo `__file__` nicht definiert ist.
+    """
     import gzip
     import os
     import shutil
     from urllib.request import urlopen
 
-    cache_dir = os.path.join(os.path.dirname(__file__), ".mnist_cache")
+    if cache_dir is None:
+        cache_dir = os.path.join(os.getcwd(), ".mnist_cache")
     os.makedirs(cache_dir, exist_ok=True)
 
     files = {
